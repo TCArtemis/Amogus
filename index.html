@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Among Us IRL</title>
+    <style>
+        :root { --bg: #f4f7f6; --text: #2d3436; --primary: #0984e3; --success: #2ecc71; --danger: #e74c3c; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+
+        .progress-container { width: 100%; max-width: 400px; height: 20px; background: #dfe6e9; border-radius: 10px; margin: 20px 0; overflow: hidden; border: 1px solid #ccc; }
+        #p-bar { width: 0%; height: 100%; background: var(--success); transition: 0.5s ease; }
+
+        .btn-meet { width: 100%; max-width: 400px; padding: 18px; border-radius: 12px; border: none; background: var(--danger); color: white; font-weight: bold; cursor: pointer; box-shadow: 0 5px 0 #c0392b; margin-bottom: 20px; }
+        
+        .task-card { background: white; width: 100%; max-width: 400px; padding: 15px; border-radius: 12px; margin-bottom: 8px; border: 1px solid #ddd; display: flex; align-items: center; }
+        .task-card.done { background: #f0fff4; opacity: 0.7; }
+        .task-card input { width: 24px; height: 24px; margin-right: 15px; }
+
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10000; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+        #sab-overlay { background: rgba(192, 57, 43, 0.98); color: white; }
+        
+        #sab-timer { font-size: 60px; font-weight: 900; margin: 10px 0; font-family: monospace; }
+        input { padding: 12px; border-radius: 8px; border: 1px solid #ccc; width: 220px; text-align: center; font-size: 18px; margin: 10px 0; }
+        
+        .header { cursor: pointer; font-size: 22px; font-weight: 900; margin-bottom: 5px; user-select: none; }
+        .sab-status { font-size: 14px; margin-bottom: 10px; color: #ffeb3b; }
+        
+        .btn-restart { display: none; padding: 20px; background: white; color: var(--danger); border: none; border-radius: 15px; font-weight: bold; font-size: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2 class="header" id="sec-trig">Among Us IRL</h2>
+    <div class="progress-container"><div id="p-bar"></div></div>
+    <button class="btn-meet" onclick="startMeeting()">📢 ЕКСТРЕНИЙ ЗБІР</button>
+    <div id="task-container" style="width: 100%; max-width: 400px;"></div>
+
+    <div id="auth-panel" class="overlay" style="background: rgba(255,255,255,0.95);">
+        <input type="password" id="pass-input" placeholder="••••">
+        <button onclick="checkPass()" style="padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 8px;">OK</button>
+    </div>
+
+    <div id="sab-overlay" class="overlay">
+        <h1 id="sab-title">⚠️ ТРИВОГА ⚠️</h1>
+        <div id="sab-timer">00:00</div>
+        <div class="sab-status" id="sab-needed">Підтверджено: 0 / 2</div>
+        <p id="sab-hint-text"></p>
+        
+        <div id="repair-ui">
+            <input type="number" id="sab-repair-input" placeholder="КОД">
+            <br>
+            <button onclick="repairSabotage()" style="padding: 12px 30px; background: white; color: var(--danger); border: none; border-radius: 8px; font-weight: bold;">ПІДТВЕРДИТИ</button>
+        </div>
+
+        <button id="restart-btn" class="btn-restart" onclick="resetGame()">ПОЧАТИ ЗНОВУ</button>
+    </div>
+
+    <div id="admin-panel" class="overlay" style="background: white;">
+        <h2>Адмін-панель</h2>
+        <button onclick="resetGame()" style="padding: 20px; background: #2d3436; color: white; border: none; border-radius: 12px; width: 250px;">Reset</button>
+        <button onclick="closePanels()" style="margin-top: 20px;">Закрити</button>
+    </div>
+
+    <div id="sab-control" class="overlay" style="background: white;">
+        <h2>Панель Зрадника</h2>
+        <button onclick="triggerSabotage()" style="padding: 20px; background: var(--danger); color: white; border: none; border-radius: 12px; width: 250px;">ПУСК САБОТАЖУ</button>
+        <button onclick="closePanels()" style="margin-top: 20px;">Закрити</button>
+    </div>
+
+    <audio id="snd-alarm" src="https://www.myinstants.com/media/sounds/emergency-meeting.mp3"></audio>
+    <audio id="snd-meeting" src="https://www.myinstants.com/media/sounds/emergency-meeting.mp3"></audio>
+    <audio id="snd-alarm" src="https://www.myinstants.com/media/sounds/among-us-role-reveal.mp3" loop></audio>
+<audio id="snd-meeting" src="https://www.myinstants.com/media/sounds/emergency-meeting.mp3"></audio>
+
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
